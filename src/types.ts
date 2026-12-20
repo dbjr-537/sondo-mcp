@@ -1,28 +1,31 @@
 export type JobKind = "music" | "music_video";
 export type JobStatus = "simulated" | "queued" | "processing" | "completed" | "failed" | "blocked";
+
 export interface CreateMusicInput {
   prompt: string;
-  lyrics?: string;
-  title?: string;
-  genre?: string;
-  vocalGender?: "male" | "female" | "duet" | "instrumental" | "unspecified";
-  instrumental?: boolean;
-  durationSeconds?: number;
-  projectId?: string;
+  lyrics?: string | undefined;
+  title?: string | undefined;
+  genre?: string | undefined;
+  vocalGender?: "male" | "female" | "duet" | "instrumental" | "unspecified" | undefined;
+  instrumental?: boolean | undefined;
+  durationSeconds?: number | undefined;
+  projectId?: string | undefined;
   idempotencyKey: string;
 }
+
 export interface CreateVideoInput {
   audioAssetId: string;
   prompt: string;
-  title?: string;
+  title?: string | undefined;
   aspectRatio: "16:9" | "9:16" | "1:1";
   resolution: "sd" | "hd";
-  mainCharacterImageId?: string;
-  supportingCharacterImageId?: string;
-  showLyrics?: boolean;
-  templateId?: string;
+  mainCharacterImageId?: string | undefined;
+  supportingCharacterImageId?: string | undefined;
+  showLyrics?: boolean | undefined;
+  templateId?: string | undefined;
   idempotencyKey: string;
 }
+
 export interface ProviderJob {
   id: string;
   provider: "sondo";
@@ -37,6 +40,7 @@ export interface ProviderJob {
   message: string;
   metadata?: Record<string, unknown>;
 }
+
 export interface ProviderStatus {
   provider: "sondo";
   connected: boolean;
@@ -45,6 +49,7 @@ export interface ProviderStatus {
   adapterImplemented: boolean;
   note: string;
 }
+
 export interface SondoProvider {
   status(): Promise<ProviderStatus>;
   createMusic(input: CreateMusicInput): Promise<ProviderJob>;

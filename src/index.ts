@@ -87,7 +87,7 @@ if (config.MCP_TRANSPORT === "stdio") {
   if (!loopback && (!token || token.length < 32)) {
     throw new Error("MCP_HTTP_AUTH_REQUIRED: non-loopback binding requires a bearer token of at least 32 characters.");
   }
-  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+  const transport = new StreamableHTTPServerTransport({});
   await server.connect(transport);
   const httpServer = createServer(async (req, res) => {
     if (req.url === "/health" && req.method === "GET") {
